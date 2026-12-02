@@ -158,6 +158,11 @@ details[open] > summary { margin-bottom: 12px; }
 .form-card .field { margin-bottom: 16px; }
 .form-card .card-head { margin-bottom: 12px; }
 #settings-form { max-width: 580px; }
+#model-preset { display: block; margin-top: 5px; height: 44px; padding: 8px 10px; font-size: 16px; text-overflow: ellipsis; }
+.preset-info { margin: -6px 0 18px; padding: 10px 13px; background: #f6f2f8; border-inline-start: 3px solid #c6b1d8; border-radius: 4px; font-size: 13px; line-height: 1.65; }
+.preset-info p { margin: 0 0 4px; }
+.preset-info p:empty { display: none; }
+.preset-info a { color: var(--deep-purple); text-underline-offset: 3px; }
 @media (min-width: 1550px) {
   :root { --side-width: 235px; }
   .sidebar { padding-left: 22px; padding-right: 22px; }

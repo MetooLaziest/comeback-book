@@ -31,20 +31,30 @@ python3 -m http.server 8766 --bind 0.0.0.0 --directory static
 ## 第一次拍照记餐
 
 1. 在冒险者档案填写起始身高、实测体重和年龄。每项资料从填写日期生效，之后可以输入「今天称重 68.5 公斤」更新。
-2. 在模型设置中填写**支持图像输入**的 OpenAI 兼容接口基地址、模型名和自己的 API 密钥。端点应支持浏览器 CORS 以及 Chat Completions 的 `image_url` 消息格式。基地址由服务商提供，应用会补上 `/chat/completions`。
+2. 打开[模型设置](https://metoolaziest.github.io/comeback-book/#settings)，从国内或国际服务中选择视觉模型。应用填好接口地址和模型名，你只需输入该服务商的 API Key 并保存。使用其他兼容服务时选「自定义」，填写基地址和模型 ID，应用会补上 `/chat/completions`。
 3. 在食迹选择记账日，拍照或从相册选择餐食照片。可以补充份量、用油和实际吃了多少。选择照片后先在手机预览。
 4. 点击生成估算，核对模型列出的每项食物及数量描述、热量和日期，可以修改或移除候选。确认后才写入当日账本。
 5. 不方便拍照时可输入「昨天 苹果 95 kcal」，也可以手动估算或根据包装上每 100 克的热量换算。不同日子的餐食分次输入，含混的日期需先明确。
 
-| 设置项 | 一种填写方式 |
-| --- | --- |
-| 接口地址 | `https://openrouter.ai/api/v1` |
-| 模型名称 | 例如 `openai/gpt-4o-mini`，也可换成其他支持图像输入的模型 |
-| API 密钥 | 使用自己的密钥，按服务商要求填写。在手机上保存后会沿用 |
+## 餐食识别模型清单
 
-在设置页点击「填入 OpenRouter 视觉模型示例」可自动填写前两项。保存配置时不会发送照片。[示例模型的输入能力](https://openrouter.ai/openai/gpt-4o-mini)
+**已有阿里云百炼北京地域的按量付费密钥？** 选「阿里云百炼（北京）· qwen3-vl-flash」即可开始。可用同一地域的密钥切换到 Plus。若使用业务空间专属域名，把基地址改为控制台的 OpenAI 兼容地址，例如 `https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`，将占位符换成真实业务空间 ID。各地域及计费方案需要配套的密钥与地址。[百炼视觉接口](https://help.aliyun.com/zh/model-studio/qwen-vl-compatible-with-openai) · [百炼地址与地域](https://help.aliyun.com/zh/model-studio/base-url)
 
-纯文本模型可以处理文字日记。视觉模型还需要供应商允许当前站点从浏览器直接调用。跨域报错时，请检查服务端允许的 Origin 和 `Authorization` 请求头。在手机上填写 `localhost` 指向手机本身。[OpenRouter 图像输入说明](https://openrouter.ai/docs/guides/overview/multimodal/image-understanding)
+| 服务入口 | 可选模型 ID | 自动填入的基地址 |
+| --- | --- | --- |
+| 国内 · [阿里云百炼北京](https://help.aliyun.com/zh/model-studio/qwen-vl-compatible-with-openai) | `qwen3-vl-flash`、`qwen3-vl-plus` | `https://dashscope.aliyuncs.com/compatible-mode/v1` |
+| 国内 · [DeepSeek](https://api-docs.deepseek.com/guides/vision/) | `deepseek-flash` | `https://api.deepseek.com` |
+| 国内 · [月之暗面 Kimi](https://platform.kimi.com/docs/guide/use-kimi-vision-model) | `kimi-k3.1-pro` | `https://api.moonshot.cn/v1` |
+| 国内 · [火山方舟北京](https://docs.volcengine.com/docs/ark/model-list?lang=zh) | `doubao-seed-2-0-lite-260428` | `https://ark.cn-beijing.volces.com/api/v3` |
+| 国际 · [阿里云百炼新加坡](https://help.aliyun.com/zh/model-studio/base-url) | `qwen3-vl-plus` | `https://dashscope-intl.aliyuncs.com/compatible-mode/v1` |
+| 国际 · [OpenAI](https://developers.openai.com/api/docs/models/gpt-4.1-mini) | `gpt-4.1-mini` | `https://api.openai.com/v1` |
+| 国际 · [Google Gemini](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash) | `gemini-3.6-flash` | `https://generativelanguage.googleapis.com/v1beta/openai` |
+| 国际 · [Mistral AI](https://docs.mistral.ai/models/mistral-small-4) | `mistral-small-2603` | `https://api.mistral.ai/v1` |
+| 国际 · OpenRouter | [`openai/gpt-4o-mini`](https://openrouter.ai/openai/gpt-4o-mini)、[`anthropic/claude-sonnet-4.6`](https://openrouter.ai/anthropic/claude-sonnet-4.6) | `https://openrouter.ai/api/v1` |
+
+2026-12-02 核对了官方图像输入文档，并以食迹公开站点为来源，对表中的共享端点发送了无密钥的浏览器跨域预检。上述端点均允许携带授权头发起 POST。预检不调用模型，真实识图还取决于账号权限、余额、服务地区和所选型号。通过 OpenRouter 调用 GPT 或 Claude 时使用 OpenRouter 的密钥。
+
+**其他兼容服务**可通过「自定义」填写。图片请求使用 OpenAI Chat Completions 的 `image_url` 和内嵌 JPEG。智谱、硅基流动的官方接口在本次检查中未通过食迹所需的带授权头预检，因此未列入手机直连预设。若自建网关，需同时处理图片格式和跨域授权头。手机中的 `localhost` 指向手机本身。[浏览器授权头规则](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Headers)
 
 ## 历史、连续记录和体重情景
 

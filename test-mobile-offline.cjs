@@ -34,6 +34,23 @@ test("installed shell reopens offline and keeps the correct day's diary", async 
     assert.equal(manifest.name, "逆袭之书");
     await context.setOffline(true);
     await page.reload();
+    // The catalogue is part of the installed shell, including after a cold offline reload.
+    await page.locator('[data-nav="settings"]').first().click();
+    const preset = page.locator("#model-preset");
+    const flash = "阿里云百炼（北京） · qwen3-vl-flash";
+    const plus = "阿里云百炼（北京） · qwen3-vl-plus";
+    await preset.selectOption({label: flash});
+    assert.equal(await page.locator("#base-url").inputValue(), "https://dashscope.aliyuncs.com/compatible-mode/v1");
+    await page.locator("#api-key").fill("test-only");
+    await preset.selectOption({label: plus});
+    assert.equal(await page.locator("#api-key").inputValue(), "test-only");
+    await preset.selectOption({label: "OpenAI · gpt-4.1-mini"});
+    assert.equal(await page.locator("#api-key").inputValue(), "");
+    await page.locator('#settings-form [type="submit"]').click();
+    await page.waitForFunction(async () => (await MobileDiary.api("settings")).model === "gpt-4.1-mini");
+    await page.reload();
+    await page.waitForFunction(() => document.querySelector("#model-preset")?.selectedOptions[0]?.textContent === "OpenAI · gpt-4.1-mini");
+
     const dates = await page.evaluate(async () => {
       const reference = "2026-01-01";
       const {items} = await MobileDiary.api("preview", {date:reference,text:"昨天 苹果 95 kcal"});

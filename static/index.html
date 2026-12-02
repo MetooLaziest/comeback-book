@@ -13,6 +13,7 @@
   <script src="./mobile-store.js" defer></script>
   <script src="./mobile-intake.js" defer></script>
   <script src="./photo.js" defer></script>
+  <script src="./vision-models.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -133,8 +134,27 @@
         </section>
       </section>
       <section data-panel="settings" aria-label="模型设置" hidden>
-        <section class="card form-card"><div class="card-head"><h2><svg class="ico"><use href="#settings"/></svg>餐食识别模型</h2></div><p class="help"><span id="model-help">选用支持图片输入、兼容 OpenAI 接口并允许浏览器跨域请求（CORS）的模型服务。点识别后，所选照片、文字和参考日期会发送到该地址。</span></p>
-          <form id="settings-form"><button class="text-btn" type="button" id="vision-preset">填入 OpenRouter 视觉模型示例</button><label class="field">接口地址<input id="base-url" list="provider-addresses" type="url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false"></label><datalist id="provider-addresses"><option value="http://localhost:11434/v1">本机 Ollama</option><option value="https://api.openai.com/v1">OpenAI 兼容接口示例</option></datalist><label class="field">模型名称<input id="model" placeholder="填写服务支持的模型名" autocomplete="off" spellcheck="false"></label><label class="field">API 密钥（选填）<input id="api-key" type="password" placeholder="输入模型服务的密钥" autocomplete="new-password" spellcheck="false"></label><p id="key-note" class="help"></p><p class="help"><span id="key-storage">设置和密钥保存在此设备的浏览器中。手机清除网站数据会同时清空账本和配置。</span> 接口地址和模型名均留空，可恢复离线解析。</p><button type="submit" class="primary">保存设置</button></form>
+        <section class="card form-card">
+          <div class="card-head"><h2><svg class="ico"><use href="#settings"/></svg>餐食识别模型</h2></div>
+          <p class="help" id="model-help">选择支持图片的模型并填写自己的密钥。点「识别餐食」时，照片、本次说明和记账日期会发给所选服务。</p>
+          <form id="settings-form">
+            <label class="field">选择视觉模型
+              <select id="model-preset" aria-describedby="preset-info">
+                <option value="custom">自定义接口或模型</option>
+              </select>
+            </label>
+            <div class="preset-info" id="preset-info" aria-live="polite" hidden>
+              <p id="preset-note"></p>
+              <p id="preset-connection"></p>
+              <a id="preset-docs" target="_blank" rel="noopener noreferrer">查看官方文档 ↗</a>
+            </div>
+            <label class="field">接口地址<input id="base-url" type="url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false"></label>
+            <label class="field">模型名称<input id="model" placeholder="填写服务支持的模型 ID" autocomplete="off" spellcheck="false"></label>
+            <label class="field">API 密钥<input id="api-key" type="password" placeholder="填写所选服务的密钥" autocomplete="new-password" spellcheck="false" aria-describedby="key-note"></label>
+            <p id="key-note" class="help" aria-live="polite"></p>
+            <p class="help"><span id="key-storage">设置和密钥保存在此设备的浏览器中。清除网站数据会同时清空账本和配置。</span>接口地址和模型名称均留空，可恢复离线解析。</p>
+            <button type="submit" class="primary">保存设置</button>
+          </form>
         </section>
       </section>
     </div>

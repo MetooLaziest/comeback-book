@@ -17,6 +17,9 @@
   let dayVersion = 0, historyVersion = 0;
   let history = null;
   let settingsLoaded = false, settingsLoading = false;
+  const visionModels = globalThis.VISION_MODELS || [];
+  let savedSettings = null, formBase = "";
+  let customModel = null;
   let previewing = false, confirming = false, pending = null;
   let previewText = "";
   let dayReady = false;
@@ -490,6 +493,57 @@
     finally { lockForm(form, false); }
   }
 
+  // Presets only fill the form. Credentials remain scoped to a single endpoint.
+  function cleanBase(value) {
+    return value.trim().replace(/\/+$/, "");
+  }
+
+  function updateKeyHint() {
+    const base = cleanBase(el("base-url").value);
+    if (formBase !== base && el("api-key").value) {
+      el("api-key").value = "";
+      put("key-note", "接口已更换，已清除尚未保存的密钥。请填写对应服务的密钥。");
+    } else if (savedSettings?.has_key && cleanBase(savedSettings.base_url) === base) {
+      put("key-note", "此接口已保存密钥。留空保存会沿用现有密钥。");
+    } else {
+      put("key-note", "请使用此接口对应的密钥。免密服务可留空。");
+    }
+    formBase = base;
+  }
+
+  function showPresetDetails() {
+    const item = visionModels[el("model-preset").value];
+    el("preset-info").hidden = !item;
+    if (!item) return;
+    put("preset-note", item.note);
+    const statuses = {
+      true: "公开站点的跨域预检已通过。调用时仍需有效密钥和模型权限。",
+      false: "公开站点的跨域预检未通过。手机网页直连此接口可能受限。"
+    };
+    put("preset-connection", serverMode ? "" : statuses[item.direct] || "此接口的网页跨域预检结果尚待确认。");
+    el("preset-docs").href = item.docs;
+  }
+
+  function matchSettingsPreset() {
+    const base = cleanBase(el("base-url").value);
+    const model = el("model").value.trim();
+    const index = visionModels.findIndex(item => cleanBase(item.base) === base && item.model === model);
+    el("model-preset").value = index < 0 ? "custom" : String(index);
+    if (index < 0) customModel = { base: el("base-url").value, model: el("model").value };
+    showPresetDetails();
+    updateKeyHint();
+  }
+
+  function chooseSettingsPreset() {
+    const selected = visionModels[el("model-preset").value] || customModel;
+    if (selected) {
+      el("base-url").value = selected.base;
+      el("model").value = selected.model;
+    }
+    showPresetDetails();
+    updateKeyHint();
+  }
+
   async function loadSettings() {
     if (settingsLoading || settingsLoaded) return;
     settingsLoading = true;
@@ -500,7 +554,8 @@
       el("base-url").value = settings.base_url;
       el("model").value = settings.model;
       el("api-key").value = "";
-      put("key-note", settings.has_key ? "已保存密钥。保持接口地址不变时，留空会沿用现有密钥。" : "本机尚未保存密钥。按服务商要求选填。");
+      savedSettings = settings;
+      matchSettingsPreset();
       settingsLoaded = true;
     } catch (error) { notice(error.message, "error", "settings"); }
     finally { settingsLoading = false; lockForm(form, false); }
@@ -636,13 +691,19 @@
   });
   el("confirm-button").addEventListener("click", confirmItems);
   el("profile-form").addEventListener("submit", saveProfile);
-  el("vision-preset").addEventListener("click", () => {
-    el("base-url").value = "https://openrouter.ai/api/v1";
-    el("model").value = "openai/gpt-4o-mini";
-    el("api-key").value = "";
-    el("api-key").focus();
-    notice("已填入示例，请填写自己的 OpenRouter 密钥，再保存设置。");
-  });
+  const groups = new Map();
+  for (const [index, preset] of visionModels.entries()) {
+    if (!groups.has(preset.group)) {
+      const group = document.createElement("optgroup");
+      group.label = preset.group;
+      el("model-preset").append(group);
+      groups.set(preset.group, group);
+    }
+    groups.get(preset.group).append(new Option(preset.provider + " · " + preset.model, String(index)));
+  }
+  el("model-preset").addEventListener("change", chooseSettingsPreset);
+  el("base-url").addEventListener("input", matchSettingsPreset);
+  el("model").addEventListener("input", matchSettingsPreset);
   el("settings-form").addEventListener("submit", saveSettings);
   el("history-days").addEventListener("change", loadHistory);
   el("maintenance").addEventListener("input", scenario);
