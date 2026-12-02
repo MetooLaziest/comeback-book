@@ -56,6 +56,8 @@ python3 -m http.server 8766 --bind 0.0.0.0 --directory static
 
 **其他兼容服务**可通过「自定义」填写。图片请求使用 OpenAI Chat Completions 的 `image_url` 和内嵌 JPEG。智谱、硅基流动的官方接口在本次检查中未通过食迹所需的带授权头预检，因此未列入手机直连预设。若自建网关，需同时处理图片格式和跨域授权头。手机中的 `localhost` 指向手机本身。[浏览器授权头规则](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Headers)
 
+新增模型或复核服务商端点时，可按开发者指南重现跨域预检，并验证密钥切换、拍照确认和离线设置。[维护餐食视觉模型预设](CONTRIBUTING.md#维护餐食视觉模型预设)
+
 ## 历史、连续记录和体重情景
 
 给某一天确认第一笔饮食记录，就能完成当天的怪兽挑战。连续天数从所选日期往前数，补记一餐后会重新计算。回到任何一天，都能查看当天的饮食明细和当时生效的档案。
