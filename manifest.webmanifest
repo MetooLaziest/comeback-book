@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "逆袭之书",
+  "short_name": "逆袭之书",
+  "description": "手机上的成长手账。从食迹开始，拍照记餐、核对热量、回看每一天。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#41324e",
+  "icons": [
+    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

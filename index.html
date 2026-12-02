@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#272531">
+  <title>逆袭之书 · 食迹</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <script src="./install.js" defer></script>
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./mobile-store.js" defer></script>
+  <script src="./mobile-intake.js" defer></script>
+  <script src="./photo.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h3.1l1.5-2.6h6.8L17 7h3a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 7Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="album" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.1"/><path d="m4 17 5-5 3 3 3-4 6 6"/></symbol>
+    <symbol id="camp" viewBox="0 0 24 24"><path d="m3 20 9-16 9 16ZM9 20l3-6 3 6M10 3l3 5m1-5-3 5"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15v-4m5 4V7m5 8v-6"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20v-1a7.5 7.5 0 0 1 15 0v1z"/></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h10m4 0h2"/><circle cx="12" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="swords" viewBox="0 0 24 24"><path d="m3 3 5 1 11 13-2 2L4 8zM4 20l4-4m-4-2 6 6m4-2 6-5m-4 4 4 4M14 8l3-4 4-1-1 5-4 3"/></symbol>
+    <symbol id="flame" viewBox="0 0 24 24"><path d="M13 2c1 6-4 7-2 11 1-1 3-3 3-5 4 3 6 6 5 9a7.4 7.4 0 0 1-14-1c-.6-3 1-6 3-8 0 3 1 4 1 4 0-4 3-6 4-10Z"/></symbol>
+    <symbol id="fork" viewBox="0 0 24 24"><path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18m11 0V3c-3 1-4 6-4 10h4"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m14 6 4 4M4 20l5-1L20 8a2.8 2.8 0 0 0-4-4L5 15z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 5h12a3 3 0 0 1 3 3v13H6a2 2 0 0 1-2-2zm0 12h15M8 5v12m3-7h5"/></symbol>
+    <symbol id="wand" viewBox="0 0 24 24"><path d="m4 20 12-12 3 3L7 23zM14 10l3 3M5 3l.8 2.2L8 6l-2.2.8L5 9l-.8-2.2L2 6l2.2-.8zM18 2l.8 2.2L21 5l-2.2.8L18 8l-.8-2.2L15 5l2.2-.8z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="drive" viewBox="0 0 24 24"><path d="m5 5-3 10v4h20v-4L19 5zM2 15h20m-5 2h2"/></symbol>
+  </svg>
+  <a class="skip" href="#content">跳到主要内容</a>
+  <aside class="sidebar">
+    <div class="brand"><img alt="" src="./icon-192.png" width="43" height="43"><div><b>逆袭之书</b><span>食迹 · 饮食手账</span></div></div>
+    <nav aria-label="主导航">
+      <div class="nav-set">
+        <button type="button" data-nav="day" aria-current="page"><svg class="ico"><use href="#camp"/></svg><span>食迹手账</span></button>
+        <button type="button" data-nav="history"><svg class="ico"><use href="#history"/></svg><span>历史</span></button>
+      </div>
+      <div class="nav-set nav-extra">
+        <button type="button" data-nav="profile"><svg class="ico"><use href="#user"/></svg><span>档案</span></button>
+        <button type="button" data-nav="settings"><svg class="ico"><use href="#settings"/></svg><span>模型</span></button>
+      </div>
+    </nav>
+    <div class="side-foot"><span class="device"><svg class="ico"><use href="#drive"/></svg></span><div><b>本地手账</b><small>数据保存在此设备</small></div></div>
+  </aside>
+  <main class="main-shell" id="content">
+    <header class="topbar">
+      <div class="crumb"><svg class="ico"><use href="#grid"/></svg><span>逆袭之书</span><i>/</i><strong id="crumb-label">食迹手账</strong></div>
+      <span class="local-mark"><i></i>本机存储</span>
+    </header>
+    <div class="page">
+      <div class="page-head">
+        <h1 id="page-title">食迹手账</h1>
+        <div class="date-tools">
+          <button data-date-shift="-1" type="button" class="icon-btn" aria-label="上一天"><svg class="ico"><use href="#left"/></svg></button>
+          <label class="date-picker"><span class="sr-only">记账参考日</span><input id="date" type="date" required></label>
+          <button data-date-shift="1" type="button" class="icon-btn" aria-label="下一天"><svg class="ico"><use href="#right"/></svg></button>
+          <button data-date-shift="0" type="button" class="today-btn">今天</button>
+        </div>
+      </div>
+      <div id="notice" role="status" aria-live="polite"></div>
+      <section data-panel="day" aria-label="食迹手账">
+        <article class="encounter" id="monster-card">
+          <div class="encounter-text">
+            <span class="quest-label"><svg class="ico"><use href="#swords"/></svg>每日讨伐</span>
+            <h2 id="monster-title">苔团团</h2>
+            <p id="monster-note">确认一笔餐食记录，就能获得当天的讨伐印记。</p>
+            <div class="mission"><span id="monster-status">等待挑战</span><span class="quest-track"><i></i></span><span id="monster-progress">0 / 1</span></div>
+          </div>
+          <div class="scene" aria-hidden="true">
+            <img class="island" src="./grass-island.png" alt="">
+            <img class="monster ready" src="./mossling.png" alt="">
+            <img class="monster cleared" src="./mossling-clear.png" alt="">
+          </div>
+        </article>
+        <div class="metrics">
+          <div class="metric"><div class="metric-icon warm"><svg class="ico"><use href="#flame"/></svg></div><div><span>已记摄入</span><div class="metric-value"><b id="total-kcal">—</b><small>kcal</small></div></div></div>
+          <div class="metric"><div class="metric-icon violet"><svg class="ico"><use href="#fork"/></svg></div><div><span>饮食条目</span><div class="metric-value"><b id="entry-count">—</b><small>笔</small></div></div></div>
+          <div class="metric"><div class="metric-icon gold"><svg class="ico"><use href="#bolt"/></svg></div><div><span>连续记录</span><div class="metric-value"><b id="streak">—</b><small>天</small></div></div></div>
+        </div>
+        <div class="day-grid">
+          <section class="card composer">
+            <div class="card-head"><h2><svg class="ico"><use href="#pen"/></svg>记录这顿饭</h2><button type="button" class="text-btn" id="manual-button"><svg class="ico"><use href="#plus"/></svg>手动填写</button></div>
+            <div id="photo-controls">
+              <div class="capture-actions">
+                <button class="capture-main" id="camera-button" type="button"><svg class="ico"><use href="#camera"/></svg><span id="camera-label">拍照记餐</span></button>
+                <button class="capture-album" id="album-button" type="button"><svg class="ico"><use href="#album"/></svg>从相册选</button>
+              </div>
+              <input hidden type="file" accept="image/*" capture="environment" id="camera-input" aria-label="拍摄餐食照片">
+              <input hidden type="file" accept="image/*" id="album-input" aria-label="选择餐食照片">
+              <div id="photo-panel" class="selected-photo" hidden>
+                <img id="photo-thumb" alt="待识别的餐食照片" width="76" height="70">
+                <div><strong>待识别照片</strong><small id="photo-info"></small></div>
+                <button type="button" class="text-btn" id="remove-photo">移除</button>
+              </div>
+              <p id="photo-status" role="status" aria-live="polite" class="photo-note">选好照片后，点「识别餐食」才会发给你的模型。</p>
+            </div>
+            <label for="meal-text" id="text-label">写下餐食或体重</label>
+            <textarea id="meal-text" rows="3" maxlength="2000" placeholder="例如：昨天吃了半碗米饭，或今天体重 68 kg"></textarea>
+            <div class="examples"><span>试试</span><button type="button" data-example="今天 苹果 95 kcal">苹果 95 kcal</button><button type="button" data-example="今天 体重 68 kg">体重 68 kg</button></div>
+            <button type="button" class="primary" id="preview-button"><svg class="ico"><use href="#wand"/></svg><span id="preview-label">预览文字记录</span></button>
+          </section>
+          <section class="card ledger">
+            <div class="card-head"><h2><svg class="ico"><use href="#book"/></svg>当日账本</h2><button type="button" class="text-btn" data-nav="history">历史<svg class="ico"><use href="#arrow"/></svg></button></div>
+            <div id="entry-list" aria-live="polite"><div class="empty-ledger"><img src="./journal.png" alt=""><strong>正在读取账本…</strong></div></div>
+          </section>
+        </div>
+        <div id="profile-setup" hidden><svg class="ico"><use href="#user"/></svg><span>建立冒险者档案</span><button type="button" class="text-btn" data-nav="profile">填写起始资料<svg class="ico"><use href="#arrow"/></svg></button></div>
+        <section id="drafts" class="card" hidden>
+          <div class="card-head"><h2><svg class="ico"><use href="#book"/></svg>核对候选</h2><span id="draft-source"></span></div>
+          <p class="help">检查每条记录的日期和估算值，确认后写入账本。</p>
+          <div id="draft-list"></div>
+          <div class="actions"><button type="button" id="confirm-button" class="primary">确认入账</button><button type="button" id="discard-button" class="secondary">放弃候选</button></div>
+        </section>
+      </section>
+      <section data-panel="history" aria-label="历史足迹" hidden>
+        <section class="card"><div class="card-head"><h2><svg class="ico"><use href="#history"/></svg>已记摄入</h2><label class="inline-label"><span class="sr-only">回看天数</span><select id="history-days"><option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option></select></label></div><div id="history-chart"></div></section>
+        <section class="card"><div class="card-head"><h2><svg class="ico"><use href="#user"/></svg>实测体重</h2></div><div id="weight-chart"></div></section>
+        <section class="card scenario"><details><summary>可选体重情景推演</summary><p class="help">以所选区间的实测体重为起点，将有饮食记录日的摄入视为全天摄入。缺记日跳过。调整维持热量假设，可查看情景曲线的变化。</p><label class="field">假设每日维持热量（kcal/天）<input id="maintenance" type="number" min="1" step="any" inputmode="decimal" placeholder="输入自己的假设值"></label><div id="scenario-chart"></div><p id="scenario-note" class="help"></p><div id="scenario-week" hidden><label><input type="checkbox" id="whole-days"> 这些记录日都记全了全天饮食</label><p class="help" id="week-result"></p></div></details></section>
+      </section>
+      <section data-panel="profile" aria-label="冒险者档案" hidden>
+        <section class="card form-card"><div class="card-head"><h2><svg class="ico"><use href="#user"/></svg>身体档案</h2></div><p id="profile-note" class="help">资料将按上方选择的记账日期保存。</p>
+          <form id="profile-form"><div class="fields"><label class="field">身高（cm）<input id="height" type="number" step="any" min="30" max="300" placeholder="例如 168" required></label><label class="field">体重（kg）<input id="weight" type="number" step="any" min="1" max="700" placeholder="例如 60.5" required></label><label class="field">年龄（岁）<input id="age" type="number" step="1" min="1" max="120" placeholder="例如 26" required></label></div><button type="submit" class="primary">保存档案</button></form>
+        </section>
+      </section>
+      <section data-panel="settings" aria-label="模型设置" hidden>
+        <section class="card form-card"><div class="card-head"><h2><svg class="ico"><use href="#settings"/></svg>餐食识别模型</h2></div><p class="help"><span id="model-help">选用支持图片输入、兼容 OpenAI 接口并允许浏览器跨域请求（CORS）的模型服务。点识别后，所选照片、文字和参考日期会发送到该地址。</span></p>
+          <form id="settings-form"><button class="text-btn" type="button" id="vision-preset">填入 OpenRouter 视觉模型示例</button><label class="field">接口地址<input id="base-url" list="provider-addresses" type="url" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false"></label><datalist id="provider-addresses"><option value="http://localhost:11434/v1">本机 Ollama</option><option value="https://api.openai.com/v1">OpenAI 兼容接口示例</option></datalist><label class="field">模型名称<input id="model" placeholder="填写服务支持的模型名" autocomplete="off" spellcheck="false"></label><label class="field">API 密钥（选填）<input id="api-key" type="password" placeholder="输入模型服务的密钥" autocomplete="new-password" spellcheck="false"></label><p id="key-note" class="help"></p><p class="help"><span id="key-storage">设置和密钥保存在此设备的浏览器中。手机清除网站数据会同时清空账本和配置。</span> 接口地址和模型名均留空，可恢复离线解析。</p><button type="submit" class="primary">保存设置</button></form>
+        </section>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
